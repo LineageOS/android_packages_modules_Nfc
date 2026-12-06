@@ -49,9 +49,9 @@ cc_defaults {
         "libbase",
         // Treble configuration
         "libhidlbase",
-        "libutils",
         "libbinder_ndk",
         "libstatssocket",
+        "libstatspull",
         "libz",
         "libpower",
     ],
@@ -120,10 +120,11 @@ cc_test {
         "libbase",
         // Treble configuration
         "libhidlbase",
-        "libutils",
         "libbinder_ndk",
         "libstatssocket",
+        "libstatspull",
         "libz",
+        "libpower",
     ],
 
     static_libs: [
@@ -137,7 +138,6 @@ cc_test {
         // Add for AIDL
         "android.hardware.nfc-V2-ndk",
         "libnfcutils",
-        "libnfc-nci",
         "libnfc-nci_flags",
         "libstatslog_nfc",
         "android_nfc_flags_aconfig_c_lib",
@@ -154,7 +154,6 @@ cc_test {
     ],
 
     include_dirs: [
-        ".",
         "packages/modules/Nfc/libnfc-nci/src/include",
         "packages/modules/Nfc/libnfc-nci/src/gki/common",
         "packages/modules/Nfc/libnfc-nci/src/gki/ulinux",
