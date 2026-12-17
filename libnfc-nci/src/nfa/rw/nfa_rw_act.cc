@@ -1999,6 +1999,10 @@ void nfa_rw_presence_check(tNFA_RW_MSG* p_data) {
       case NFA_RW_PRES_CHK_ISO_DEP_NAK:
         if (NFC_GetNCIVersion() >= NCI_VERSION_2_0) {
           option = RW_T4T_CHK_ISO_DEP_NAK_PRES_CHK;
+        } else {
+          /* ISO-DEP NAK needs NCI 2.0. Use an empty I-block instead of
+           * sleep/wakeup, which resets the card's session. */
+          option = RW_T4T_CHK_EMPTY_I_BLOCK;
         }
         break;
       default:
